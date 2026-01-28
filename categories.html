@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh mục sản phẩm</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-logo">🛍️ ShopHub</h1>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+        <li><a href="categories.html" class="nav-link active">Danh mục</a></li>
+        <li><a href="cart.html" class="nav-link">
+          <span>🛒 Giỏ hàng</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a></li>
+        <li><a href="profile.html" class="nav-link">👤 Tài khoản</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Danh mục sản phẩm</h1>
+      <p>Chọn danh mục để xem sản phẩm</p>
+    </header>
+
+    <div class="categories-container">
+      <div id="categoryList" class="category-list"></div>
+    </div>
+
+    <div id="productContainer" class="product-grid">
+      <p class="text-center">Vui lòng chọn một danh mục</p>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="categories.js"></script>
+</body>
+</html>

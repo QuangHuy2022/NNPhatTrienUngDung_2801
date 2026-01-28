@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản cá nhân</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="nav-logo">🛍️ ShopHub</h1>
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Trang chủ</a></li>
+        <li><a href="categories.html" class="nav-link">Danh mục</a></li>
+        <li><a href="cart.html" class="nav-link">
+          <span>🛒 Giỏ hàng</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a></li>
+        <li><a href="profile.html" class="nav-link active">👤 Tài khoản</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>👤 Tài khoản cá nhân</h1>
+    </header>
+
+    <div class="profile-container">
+      <div class="profile-sidebar">
+        <div class="profile-card">
+          <div class="avatar">👤</div>
+          <h2 id="profileName">Khách hàng</h2>
+          <p id="profileEmail">email@example.com</p>
+        </div>
+        <nav class="profile-menu">
+          <a href="#" onclick="showSection('info')" class="menu-item active">Thông tin cá nhân</a>
+          <a href="#" onclick="showSection('orders')" class="menu-item">Đơn hàng của tôi</a>
+          <a href="#" onclick="showSection('addresses')" class="menu-item">Địa chỉ giao hàng</a>
+          <a href="#" onclick="showSection('settings')" class="menu-item">Cài đặt</a>
+          <a href="#" onclick="logout()" class="menu-item logout">Đăng xuất</a>
+        </nav>
+      </div>
+
+      <div class="profile-content">
+        <!-- Thông tin cá nhân -->
+        <div id="infoSection" class="content-section active">
+          <h2>Thông tin cá nhân</h2>
+          <form id="infoForm">
+            <div class="form-group">
+              <label>Họ và tên</label>
+              <input type="text" id="userName" placeholder="Nhập họ và tên">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="userEmail" placeholder="Nhập email">
+            </div>
+            <div class="form-group">
+              <label>Số điện thoại</label>
+              <input type="tel" id="userPhone" placeholder="Nhập số điện thoại">
+            </div>
+            <div class="form-group">
+              <label>Địa chỉ</label>
+              <input type="text" id="userAddress" placeholder="Nhập địa chỉ">
+            </div>
+            <button type="submit" class="btn-save">Lưu thay đổi</button>
+          </form>
+        </div>
+
+        <!-- Đơn hàng của tôi -->
+        <div id="ordersSection" class="content-section">
+          <h2>Đơn hàng của tôi</h2>
+          <div id="ordersList" class="orders-list">
+            <p>Bạn chưa có đơn hàng nào</p>
+          </div>
+        </div>
+
+        <!-- Địa chỉ giao hàng -->
+        <div id="addressesSection" class="content-section">
+          <h2>Địa chỉ giao hàng</h2>
+          <div id="addressesList" class="addresses-list">
+            <p>Chưa có địa chỉ nào</p>
+          </div>
+          <button onclick="addNewAddress()" class="btn-add-address">Thêm địa chỉ mới</button>
+        </div>
+
+        <!-- Cài đặt -->
+        <div id="settingsSection" class="content-section">
+          <h2>Cài đặt</h2>
+          <div class="settings-group">
+            <label class="setting-item">
+              <input type="checkbox" id="emailNotify" checked>
+              <span>Nhận thông báo qua email</span>
+            </label>
+            <label class="setting-item">
+              <input type="checkbox" id="smsNotify">
+              <span>Nhận thông báo qua SMS</span>
+            </label>
+            <label class="setting-item">
+              <input type="checkbox" id="promotionNotify" checked>
+              <span>Nhận thông tin khuyến mãi</span>
+            </label>
+          </div>
+          <button onclick="saveSettings()" class="btn-save">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
